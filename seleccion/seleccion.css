@@ -1,0 +1,176 @@
+.page-header {
+
+    margin-bottom: 30px;
+
+}
+
+
+.page-header h2 {
+
+    font-size: 32px;
+
+    margin-bottom: 8px;
+
+}
+
+
+.page-header p {
+
+    color:
+        var(--text-light);
+
+}
+
+
+/* ==============================
+   SECCIÓN
+============================== */
+
+.seleccion-section {
+
+    background:
+        var(--surface);
+
+    border:
+        1px solid var(--border);
+
+    border-radius:
+        var(--radius);
+
+    padding: 30px;
+
+}
+
+
+/* ==============================
+   LISTA
+============================== */
+
+.seleccion-list {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 12px;
+
+}
+
+
+/* ==============================
+   ITEM
+============================== */
+
+.seleccion-item {
+
+    display: grid;
+
+    grid-template-columns:
+        100px 1fr 100px 100px 100px;
+
+    align-items: center;
+
+    gap: 15px;
+
+    padding: 16px;
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 10px;
+
+}
+
+
+.seleccion-numero {
+
+    font-weight: 700;
+
+}
+
+
+.seleccion-nombre {
+
+    font-weight: 600;
+
+}
+
+
+.seleccion-precio {
+
+    color:
+        var(--text-light);
+
+}
+
+
+.seleccion-cantidad {
+
+    font-weight: 600;
+
+}
+
+
+.seleccion-subtotal {
+
+    font-weight: 700;
+
+}
+
+
+/* ==============================
+   TOTAL
+============================== */
+
+.total-container {
+
+    margin-top: 25px;
+
+    padding-top: 20px;
+
+    border-top:
+        1px solid var(--border);
+
+    display: flex;
+
+    justify-content:
+        flex-end;
+
+    align-items: center;
+
+    gap: 15px;
+
+    font-size: 20px;
+
+}
+
+
+.total-container strong {
+
+    font-size: 26px;
+
+}
+
+
+/* ==============================
+   RESPONSIVE
+============================== */
+
+@media (max-width: 700px) {
+
+    .seleccion-item {
+
+        grid-template-columns:
+            1fr 1fr;
+
+    }
+
+
+    .total-container {
+
+        justify-content:
+            space-between;
+
+    }
+
+}
