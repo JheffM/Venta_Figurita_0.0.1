@@ -1,35 +1,25 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
+    <title>Venta Figuritas</title>
 
-    <title>Figuritas</title>
-
-    <link
-        rel="stylesheet"
-        href="css/global.css"
-    >
-
+    <link rel="stylesheet" href="css/global.css">
 </head>
 
 <body>
 
-<header class="header">
+<header class="navbar">
+    <div class="navbar-container">
 
-    <div class="header-container">
+        <a href="index.html" class="logo">
+            🎴 Figuritas
+        </a>
 
-        <h1>🎴 Figuritas</h1>
-
-        <nav class="nav">
-
-            <a href="index.html">
+        <nav class="nav-menu">
+            <a href="index.html" class="active">
                 Inicio
             </a>
 
@@ -37,41 +27,167 @@
                 Colecciones
             </a>
 
-            <a href="seleccion/seleccion.html">
+            <a href="seleccion/seleccion.html" class="nav-cart">
                 🛒 Selección
             </a>
-
-            <a href="admin/admin.html">
-                ⚙️ Administración
-            </a>
-
         </nav>
 
     </div>
-
 </header>
 
 
-<main class="main">
+<main>
 
+    <!-- HERO -->
     <section class="hero">
 
-        <h2>
-            Sistema de atención de figuritas
-        </h2>
+        <div class="hero-content">
 
-        <p>
-            Consulta nuestras colecciones,
-            selecciona tus figuritas y calcula
-            el total de tu pedido.
-        </p>
+            <span class="hero-badge">
+                Sistema de venta de figuritas
+            </span>
 
-        <a
-            href="colecciones/colecciones.html"
-            class="btn-primary"
-        >
-            Ver colecciones
-        </a>
+            <h1>
+                Organiza tus figuritas
+                <span>de forma sencilla</span>
+            </h1>
+
+            <p>
+                Administra tus colecciones, controla tus figuritas
+                y arma pedidos rápidamente desde un solo lugar.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="colecciones/colecciones.html"
+                   class="btn btn-primary">
+                    📚 Ver colecciones
+                </a>
+
+                <a href="seleccion/seleccion.html"
+                   class="btn btn-secondary">
+                    🛒 Ver selección
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="hero-visual">
+
+            <div class="hero-card">
+
+                <div class="hero-card-icon">
+                    🎴
+                </div>
+
+                <h3>
+                    Tus figuritas
+                </h3>
+
+                <p>
+                    Colecciones, precios y stock
+                    organizados en un solo lugar.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FUNCIONES -->
+    <section class="features">
+
+        <div class="section-title">
+
+            <span>
+                Todo en un solo lugar
+            </span>
+
+            <h2>
+                ¿Qué puedes hacer?
+            </h2>
+
+            <p>
+                Gestiona tus figuritas y pedidos de manera rápida.
+            </p>
+
+        </div>
+
+
+        <div class="features-grid">
+
+            <a href="colecciones/colecciones.html"
+               class="feature-card">
+
+                <div class="feature-icon">
+                    📚
+                </div>
+
+                <h3>
+                    Colecciones
+                </h3>
+
+                <p>
+                    Crea y administra tus colecciones
+                    de figuritas.
+                </p>
+
+                <span class="feature-link">
+                    Ver colecciones →
+                </span>
+
+            </a>
+
+
+            <a href="colecciones/colecciones.html"
+               class="feature-card">
+
+                <div class="feature-icon">
+                    🎴
+                </div>
+
+                <h3>
+                    Figuritas
+                </h3>
+
+                <p>
+                    Controla número, nombre,
+                    precio y stock.
+                </p>
+
+                <span class="feature-link">
+                    Administrar figuritas →
+                </span>
+
+            </a>
+
+
+            <a href="seleccion/seleccion.html"
+               class="feature-card">
+
+                <div class="feature-icon">
+                    🛒
+                </div>
+
+                <h3>
+                    Selección
+                </h3>
+
+                <p>
+                    Selecciona figuritas y calcula
+                    automáticamente el total.
+                </p>
+
+                <span class="feature-link">
+                    Ver selección →
+                </span>
+
+            </a>
+
+        </div>
 
     </section>
 
@@ -81,11 +197,15 @@
 <footer class="footer">
 
     <p>
-        Sistema de atención de figuritas
+        © 2026 Venta Figuritas
     </p>
+
+    <span>
+        Sistema personal de gestión de figuritas
+    </span>
 
 </footer>
 
-</body>
 
+</body>
 </html>
