@@ -6,49 +6,82 @@
     <meta charset="UTF-8">
 
     <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
+            name="viewport"
+            content="width=device-width, initial-scale=1.0"
     >
 
-    <title>Selección | Figuritas</title>
+    <title>Selección | FiguRoom</title>
+
+
+    <!-- CSS GLOBAL -->
 
     <link
-        rel="stylesheet"
-        href="../css/global.css"
+            rel="stylesheet"
+            href="../css/global.css"
     >
 
+
+    <!-- CSS DE ESTA PÁGINA -->
+
     <link
-        rel="stylesheet"
-        href="seleccion.css"
+            rel="stylesheet"
+            href="seleccion.css"
     >
 
 </head>
 
+
 <body>
 
-<header class="header">
 
-    <div class="header-container">
+<!-- ========================================
+     NAVBAR
+======================================== -->
 
-        <h1>🎴 Figuritas</h1>
+<header class="navbar">
 
-        <nav class="nav">
+    <div class="navbar-container">
 
-            <a href="../index.html">
+
+        <a
+                href="../index.html"
+                class="logo"
+        >
+            FiguRoom
+        </a>
+
+
+        <nav class="nav-menu">
+
+
+            <a
+                    href="../index.html"
+            >
                 Inicio
             </a>
 
-            <a href="../colecciones/colecciones.html">
+
+            <a
+                    href="../colecciones/colecciones.html"
+            >
                 Colecciones
             </a>
 
-            <a href="seleccion.html">
+
+            <a
+                    href="seleccion.html"
+                    class="active nav-cart"
+            >
                 🛒 Selección
             </a>
 
-            <a href="../admin/admin.html">
-                ⚙️ Administración
+
+            <a
+                    href="../admin/admin.html"
+            >
+                ⚙️ Admin
             </a>
+
 
         </nav>
 
@@ -57,60 +90,230 @@
 </header>
 
 
-<main class="main">
 
-    <section class="page-header">
+<!-- ========================================
+     CONTENIDO
+======================================== -->
 
-        <h2>🛒 Selección</h2>
+<main>
+
+
+    <!-- ========================================
+         ENCABEZADO
+    ======================================== -->
+
+    <section class="selection-header">
+
+
+        <span class="selection-badge">
+            PEDIDO
+        </span>
+
+
+        <h1>
+            🛒 Tu selección
+        </h1>
+
 
         <p>
-            Revisa las figuritas seleccionadas.
+            Revisa las figuritas antes de confirmar
+            el pedido.
         </p>
+
 
     </section>
 
+
+
+    <!-- ========================================
+         SELECCIÓN
+    ======================================== -->
 
     <section class="seleccion-section">
 
+
+        <!-- LISTA -->
+
         <div
-            id="seleccion-container"
-            class="seleccion-list"
+                id="seleccion-container"
+                class="seleccion-list"
         >
 
-            <!-- Se cargará mediante JS -->
+            <!--
+                Las figuritas se generan
+                automáticamente con JavaScript.
+            -->
 
         </div>
 
 
-        <div class="total-container">
 
-            <span>
-                Total:
-            </span>
+        <!-- ========================================
+             SELECCIÓN VACÍA
+        ======================================== -->
 
-            <strong id="total">
-                S/ 0.00
-            </strong>
+        <div
+                id="seleccion-vacia"
+                class="seleccion-vacia"
+                hidden
+        >
+
+
+            <div class="empty-icon">
+                🛒
+            </div>
+
+
+            <h3>
+                No hay figuritas seleccionadas
+            </h3>
+
+
+            <p>
+                Agrega figuritas desde una colección
+                para comenzar un pedido.
+            </p>
+
+
+            <a
+                    href="../colecciones/colecciones.html"
+                    class="btn btn-primary"
+            >
+                Ver colecciones
+            </a>
+
 
         </div>
+
+
+
+        <!-- ========================================
+             RESUMEN
+        ======================================== -->
+
+        <div
+                id="resumen"
+                class="resumen"
+                hidden
+        >
+
+
+            <!-- CANTIDAD -->
+
+            <div class="resumen-row">
+
+
+                <span>
+                    Cantidad de figuritas
+                </span>
+
+
+                <strong
+                        id="cantidad-total"
+                >
+                    0
+                </strong>
+
+
+            </div>
+
+
+
+            <!-- TOTAL -->
+
+            <div class="total-container">
+
+
+                <span>
+                    Total del pedido
+                </span>
+
+
+                <strong
+                        id="total"
+                >
+                    S/ 0.00
+                </strong>
+
+
+            </div>
+
+
+
+            <!-- ACCIONES -->
+
+            <div class="acciones-seleccion">
+
+
+                <button
+                        type="button"
+                        id="btnVaciar"
+                        class="btn btn-secondary"
+                >
+
+                    🗑️ Vaciar selección
+
+                </button>
+
+
+                <button
+                        type="button"
+                        id="btnConfirmar"
+                        class="btn btn-primary"
+                >
+
+                    ✅ Confirmar pedido
+
+                </button>
+
+
+            </div>
+
+
+        </div>
+
 
     </section>
+
 
 </main>
 
 
+
+<!-- ========================================
+     FOOTER
+======================================== -->
+
 <footer class="footer">
 
-    <p>
+
+    <span>
+        FiguRoom
+    </span>
+
+
+    <span>
         Sistema de atención de figuritas
-    </p>
+    </span>
+
 
 </footer>
 
 
-<script src="../js/datos.js"></script>
 
-<script src="seleccion.js"></script>
+<!-- ========================================
+     JAVASCRIPT
+======================================== -->
+
+<script
+        src="../js/datos.js"
+></script>
+
+
+<script
+        src="seleccion.js"
+></script>
+
 
 </body>
 
