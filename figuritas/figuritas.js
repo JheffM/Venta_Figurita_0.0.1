@@ -1,154 +1,415 @@
-/* ==============================
-   ELEMENTOS
-============================== */
-
-const nombreColeccion =
-    document.getElementById(
-        "nombre-coleccion"
-    );
-
-
-const descripcionColeccion =
-    document.getElementById(
-        "descripcion-coleccion"
-    );
-
-
-const contenedor =
-    document.getElementById(
-        "figuritas-container"
-    );
-
-
-const formulario =
-    document.getElementById(
-        "form-figurita"
-    );
-
-
-/* ==============================
-   URL
-============================== */
+/* ========================================
+   OBTENER COLECCIÓN
+======================================== */
 
 const parametros =
-    new URLSearchParams(
-        window.location.search
-    );
-
+    new URLSearchParams(window.location.search);
 
 const coleccionId =
     parametros.get("coleccion");
 
 
-const modo =
-    parametros.get("modo")
-    || "admin";
+/* ========================================
+   ELEMENTOS
+======================================== */
+
+const nombreColeccion =
+    document.getElementById("nombreColeccion");
+
+const descripcionColeccion =
+    document.getElementById("descripcionColeccion");
+
+const listaFiguritas =
+    document.getElementById("listaFiguritas");
+
+const sinFiguritas =
+    document.getElementById("sinFiguritas");
+
+const contadorFiguritas =
+    document.getElementById("contadorFiguritas");
+
+const formContainer =
+    document.getElementById("formContainer");
+
+const figuritaForm =
+    document.getElementById("figuritaForm");
+
+const figuritaId =
+    document.getElementById("figuritaId");
+
+const numero =
+    document.getElementById("numero");
+
+const nombre =
+    document.getElementById("nombre");
+
+const precio =
+    document.getElementById("precio");
+
+const stock =
+    document.getElementById("stock");
+
+const formTitulo =
+    document.getElementById("formTitulo");
+
+const btnNuevaFigurita =
+    document.getElementById("btnNuevaFigurita");
+
+const btnCrearPrimera =
+    document.getElementById("btnCrearPrimera");
+
+const btnCerrarFormulario =
+    document.getElementById("btnCerrarFormulario");
+
+const btnCancelar =
+    document.getElementById("btnCancelar");
 
 
-const modoCliente =
-    modo === "cliente";
+/* ========================================
+   VALIDAR COLECCIÓN
+======================================== */
+
+if (!coleccionId) {
+
+    alert(
+        "No se especificó una colección."
+    );
+
+    window.location.href =
+        "../colecciones/colecciones.html";
+}
 
 
-/* ==============================
+/* ========================================
+   INICIALIZAR
+======================================== */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    () => {
+
+        cargarColeccion();
+
+        mostrarFiguritas();
+
+    }
+);
+
+
+/* ========================================
    CARGAR COLECCIÓN
-============================== */
+======================================== */
 
 function cargarColeccion() {
 
     const colecciones =
         obtenerColecciones();
 
-
     const coleccion =
         colecciones.find(
-            function(item) {
-
-                return (
-                    item.id === coleccionId
-                );
-
-            }
+            item => item.id === coleccionId
         );
 
 
     if (!coleccion) {
 
-        nombreColeccion.textContent =
-            "Colección no encontrada";
+        alert(
+            "La colección no existe."
+        );
 
-
-        descripcionColeccion.textContent =
-            "La colección no existe.";
-
-
-        formulario.style.display =
-            "none";
-
-
-        contenedor.innerHTML = `
-            <p>
-                No se encontró la colección.
-            </p>
-        `;
-
+        window.location.href =
+            "../colecciones/colecciones.html";
 
         return;
-
     }
 
 
     nombreColeccion.textContent =
-        `📚 ${coleccion.nombre}`;
-
+        coleccion.nombre;
 
     descripcionColeccion.textContent =
-        coleccion.descripcion
-        ||
-        "Sin descripción";
-
-
-    if (modoCliente) {
-
-        document
-            .getElementById(
-                "administracion-figuritas"
-            )
-            .style.display =
-            "none";
-
-
-        const enlace =
-            document.querySelector(
-                ".back-link"
-            );
-
-
-        enlace.textContent =
-            "← Volver a colecciones";
-
-
-        enlace.href =
-            "../colecciones/colecciones.html";
-
-
-        document
-            .getElementById(
-                "titulo-lista"
-            )
-            .textContent =
-            "Selecciona tus figuritas";
-
-    }
-
-
-    mostrarFiguritas();
+        "Administra las figuritas de esta colección.";
 
 }
 
 
-/* ==============================
+/* ========================================
+   MOSTRAR FORMULARIO NUEVO
+======================================== */
+
+function mostrarFormularioNuevo() {
+
+    figuritaForm.reset();
+
+    figuritaId.value = "";
+
+    formTitulo.textContent =
+        "Nueva figurita";
+
+    formContainer.hidden = false;
+
+    numero.focus();
+
+    formContainer.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+
+}
+
+
+/* ========================================
+   CERRAR FORMULARIO
+======================================== */
+
+function cerrarFormulario() {
+
+    formContainer.hidden = true;
+
+    figuritaForm.reset();
+
+    figuritaId.value = "";
+
+}
+
+
+/* ========================================
+   GUARDAR FIGURITA
+======================================== */
+
+figuritaForm.addEventListener(
+    "submit",
+    function (evento) {
+
+        evento.preventDefault();
+
+
+        const numeroValor =
+            numero.value.trim();
+
+        const nombreValor =
+            nombre.value.trim();
+
+        const precioValor =
+            Number(precio.value);
+
+        const stockValor =
+            Number(stock.value);
+
+
+        /* ================================
+           VALIDACIONES
+        ================================= */
+
+        if (!numeroValor) {
+
+            alert(
+                "Ingresa el número de la figurita."
+            );
+
+            numero.focus();
+
+            return;
+        }
+
+
+        if (!nombreValor) {
+
+            alert(
+                "Ingresa el nombre de la figurita."
+            );
+
+            nombre.focus();
+
+            return;
+        }
+
+
+        if (
+            Number.isNaN(precioValor) ||
+            precioValor < 0
+        ) {
+
+            alert(
+                "Ingresa un precio válido."
+            );
+
+            precio.focus();
+
+            return;
+        }
+
+
+        if (
+            Number.isNaN(stockValor) ||
+            stockValor < 0 ||
+            !Number.isInteger(stockValor)
+        ) {
+
+            alert(
+                "El stock debe ser un número entero mayor o igual a 0."
+            );
+
+            stock.focus();
+
+            return;
+        }
+
+
+        let figuritas =
+            obtenerFiguritas();
+
+
+        /* ====================================
+           EDITAR
+        ==================================== */
+
+        if (figuritaId.value) {
+
+            const id =
+                figuritaId.value;
+
+            const indice =
+                figuritas.findIndex(
+                    figurita =>
+                        figurita.id === id
+                );
+
+
+            if (indice === -1) {
+
+                alert(
+                    "No se encontró la figurita."
+                );
+
+                return;
+            }
+
+
+            const duplicada =
+                figuritas.some(
+                    figurita =>
+                        figurita.id !== id &&
+                        figurita.coleccionId === coleccionId &&
+                        figurita.numero
+                            .toLowerCase() ===
+                        numeroValor.toLowerCase()
+                );
+
+
+            if (duplicada) {
+
+                alert(
+                    "Ya existe una figurita con ese número en esta colección."
+                );
+
+                numero.focus();
+
+                return;
+            }
+
+
+            figuritas[indice] = {
+
+                ...figuritas[indice],
+
+                numero: numeroValor,
+
+                nombre: nombreValor,
+
+                precio: precioValor,
+
+                stock: stockValor
+
+            };
+
+
+            guardarFiguritas(
+                figuritas
+            );
+
+
+            cerrarFormulario();
+
+            mostrarFiguritas();
+
+            alert(
+                "Figurita actualizada correctamente."
+            );
+
+            return;
+        }
+
+
+        /* ====================================
+           CREAR
+        ==================================== */
+
+        const existe =
+            figuritas.some(
+                figurita =>
+                    figurita.coleccionId === coleccionId &&
+                    figurita.numero
+                        .toLowerCase() ===
+                    numeroValor.toLowerCase()
+            );
+
+
+        if (existe) {
+
+            alert(
+                "Ya existe una figurita con ese número en esta colección."
+            );
+
+            numero.focus();
+
+            return;
+        }
+
+
+        const nuevaFigurita = {
+
+            id: generarId(),
+
+            coleccionId: coleccionId,
+
+            numero: numeroValor,
+
+            nombre: nombreValor,
+
+            precio: precioValor,
+
+            stock: stockValor
+
+        };
+
+
+        figuritas.push(
+            nuevaFigurita
+        );
+
+
+        guardarFiguritas(
+            figuritas
+        );
+
+
+        cerrarFormulario();
+
+        mostrarFiguritas();
+
+
+        alert(
+            "Figurita creada correctamente."
+        );
+
+    }
+);
+
+
+/* ========================================
    MOSTRAR FIGURITAS
-============================== */
+======================================== */
 
 function mostrarFiguritas() {
 
@@ -158,137 +419,161 @@ function mostrarFiguritas() {
 
     const figuritasColeccion =
         figuritas.filter(
-            function(figurita) {
-
-                return (
-                    figurita.coleccionId
-                    ===
-                    coleccionId
-                );
-
-            }
+            figurita =>
+                figurita.coleccionId ===
+                coleccionId
         );
 
 
-    contenedor.innerHTML = "";
+    listaFiguritas.innerHTML = "";
 
 
-    if (
-        figuritasColeccion.length
-        ===
-        0
-    ) {
+    contadorFiguritas.textContent =
+        figuritasColeccion.length === 1
+            ? "1 figurita"
+            : `${figuritasColeccion.length} figuritas`;
 
-        contenedor.innerHTML = `
-            <p class="empty-message">
-                Todavía no hay figuritas
-                en esta colección.
-            </p>
-        `;
 
+    if (figuritasColeccion.length === 0) {
+
+        sinFiguritas.hidden = false;
 
         return;
-
     }
+
+
+    sinFiguritas.hidden = true;
 
 
     figuritasColeccion.forEach(
-        function(figurita) {
+        figurita => {
 
-            const item =
-                document.createElement(
-                    "div"
-                );
+            const card =
+                document.createElement("article");
 
-
-            item.className =
-                "figurita-item";
+            card.className =
+                "figurita-card";
 
 
-            if (modoCliente) {
+            let stockClase =
+                "stock-ok";
 
-                item.innerHTML = `
+            let stockTexto =
+                `Stock: ${figurita.stock}`;
 
-                    <div class="figurita-numero">
-                        #${figurita.numero}
-                    </div>
 
-                    <div class="figurita-nombre">
-                        ${figurita.nombre}
-                    </div>
+            if (figurita.stock === 0) {
 
-                    <div class="figurita-precio">
-                        S/
-                        ${Number(
-                            figurita.precio
-                        ).toFixed(2)}
-                    </div>
+                stockClase =
+                    "stock-empty";
 
-                    <div class="figurita-stock">
-                        Stock:
-                        ${figurita.stock}
-                    </div>
+                stockTexto =
+                    "Agotado";
 
-                    <div class="figurita-actions">
+            } else if (
+                figurita.stock <= 3
+            ) {
 
-                        <button
-                            class="btn-primary"
-                            onclick="agregarSeleccion('${figurita.id}')"
-                            ${
-                                figurita.stock <= 0
-                                ? "disabled"
-                                : ""
-                            }
-                        >
-                            + Agregar
-                        </button>
-
-                    </div>
-
-                `;
-
-            } else {
-
-                item.innerHTML = `
-
-                    <div class="figurita-numero">
-                        #${figurita.numero}
-                    </div>
-
-                    <div class="figurita-nombre">
-                        ${figurita.nombre}
-                    </div>
-
-                    <div class="figurita-precio">
-                        S/
-                        ${Number(
-                            figurita.precio
-                        ).toFixed(2)}
-                    </div>
-
-                    <div class="figurita-stock">
-                        Stock:
-                        ${figurita.stock}
-                    </div>
-
-                    <div class="figurita-actions">
-
-                        <button
-                            class="btn-danger"
-                            onclick="eliminarFigurita('${figurita.id}')"
-                        >
-                            Eliminar
-                        </button>
-
-                    </div>
-
-                `;
+                stockClase =
+                    "stock-low";
 
             }
 
 
-            contenedor.appendChild(
-                item
+            const precioFormateado =
+                Number(figurita.precio)
+                    .toFixed(2);
+
+
+            card.innerHTML = `
+
+                <div class="figurita-top">
+
+                    <span class="figurita-number">
+                        #${escapeHTML(figurita.numero)}
+                    </span>
+
+                    <span class="stock-badge ${stockClase}">
+                        ${stockTexto}
+                    </span>
+
+                </div>
+
+
+                <h3>
+                    ${escapeHTML(figurita.nombre)}
+                </h3>
+
+
+                <div class="figurita-details">
+
+                    <div class="detail">
+
+                        <span class="detail-label">
+                            Precio
+                        </span>
+
+                        <span class="detail-value">
+                            S/ ${precioFormateado}
+                        </span>
+
+                    </div>
+
+
+                    <div class="detail">
+
+                        <span class="detail-label">
+                            Stock
+                        </span>
+
+                        <span class="detail-value">
+                            ${figurita.stock}
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="figurita-actions">
+
+                    <button
+                        type="button"
+                        class="btn btn-primary"
+                        onclick="agregarSeleccion('${figurita.id}')"
+                        ${figurita.stock <= 0 ? "disabled" : ""}>
+                
+                        🛒 Agregar
+                
+                    </button>
+                
+                
+                    <button
+                        type="button"
+                        class="btn btn-edit"
+                        onclick="editarFigurita('${figurita.id}')">
+                
+                        ✏️ Editar
+                
+                    </button>
+                
+                
+                    <button
+                        type="button"
+                        class="btn btn-danger"
+                        onclick="eliminarFigurita('${figurita.id}')">
+                
+                        🗑️ Eliminar
+                
+                    </button>
+
+                </div>
+
+            `;
+
+
+            listaFiguritas.appendChild(
+                card
             );
 
         }
@@ -297,242 +582,18 @@ function mostrarFiguritas() {
 }
 
 
-/* ==============================
-   CREAR FIGURITA
-============================== */
-
-formulario.addEventListener(
-    "submit",
-    function(event) {
-
-        event.preventDefault();
-
-
-        const numero =
-            document
-                .getElementById(
-                    "numero"
-                )
-                .value
-                .trim();
-
-
-        const nombre =
-            document
-                .getElementById(
-                    "nombre"
-                )
-                .value
-                .trim();
-
-
-        const precio =
-            Number(
-                document
-                    .getElementById(
-                        "precio"
-                    )
-                    .value
-            );
-
-
-        const stock =
-            Number(
-                document
-                    .getElementById(
-                        "stock"
-                    )
-                    .value
-            );
-
-
-        if (numero === "") {
-
-            alert(
-                "Ingresa el número."
-            );
-
-            return;
-
-        }
-
-
-        if (nombre === "") {
-
-            alert(
-                "Ingresa el nombre."
-            );
-
-            return;
-
-        }
-
-
-        if (
-            Number.isNaN(precio)
-            ||
-            precio < 0
-        ) {
-
-            alert(
-                "Ingresa un precio válido."
-            );
-
-            return;
-
-        }
-
-
-        if (
-            Number.isNaN(stock)
-            ||
-            stock < 0
-        ) {
-
-            alert(
-                "Ingresa un stock válido."
-            );
-
-            return;
-
-        }
-
-
-        const figuritas =
-            obtenerFiguritas();
-
-
-        const existe =
-            figuritas.some(
-                function(figurita) {
-
-                    return (
-                        figurita.coleccionId
-                        ===
-                        coleccionId
-                        &&
-                        figurita.numero
-                            .toLowerCase()
-                        ===
-                        numero.toLowerCase()
-                    );
-
-                }
-            );
-
-
-        if (existe) {
-
-            alert(
-                "Ya existe una figurita con ese número."
-            );
-
-            return;
-
-        }
-
-
-        figuritas.push({
-
-            id: generarId(),
-
-            numero: numero,
-
-            nombre: nombre,
-
-            precio: precio,
-
-            stock: stock,
-
-            coleccionId:
-                coleccionId
-
-        });
-
-
-        guardarFiguritas(
-            figuritas
-        );
-
-
-        formulario.reset();
-
-
-        mostrarFiguritas();
-
-
-        alert(
-            "Figurita agregada correctamente."
-        );
-
-    }
-);
-
-
-/* ==============================
-   ELIMINAR FIGURITA
-============================== */
-
-function eliminarFigurita(id) {
-
-    const confirmar =
-        confirm(
-            "¿Seguro que quieres eliminar esta figurita?"
-        );
-
-
-    if (!confirmar) {
-
-        return;
-
-    }
-
-
-    let figuritas =
-        obtenerFiguritas();
-
-
-    figuritas =
-        figuritas.filter(
-            function(figurita) {
-
-                return (
-                    figurita.id !== id
-                );
-
-            }
-        );
-
-
-    guardarFiguritas(
-        figuritas
-    );
-
-
-    mostrarFiguritas();
-
-}
-
-
-/* ==============================
-   AGREGAR A SELECCIÓN
-============================== */
-
-function agregarSeleccion(id) {
+/* ========================================
+   EDITAR
+======================================== */
+
+function editarFigurita(id) {
 
     const figuritas =
         obtenerFiguritas();
 
-
     const figurita =
         figuritas.find(
-            function(item) {
-
-                return (
-                    item.id === id
-                );
-
-            }
+            item => item.id === id
         );
 
 
@@ -543,53 +604,150 @@ function agregarSeleccion(id) {
         );
 
         return;
+    }
 
+
+    figuritaId.value =
+        figurita.id;
+
+    numero.value =
+        figurita.numero;
+
+    nombre.value =
+        figurita.nombre;
+
+    precio.value =
+        figurita.precio;
+
+    stock.value =
+        figurita.stock;
+
+
+    formTitulo.textContent =
+        "Editar figurita";
+
+    formContainer.hidden = false;
+
+    numero.focus();
+
+
+    formContainer.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+
+}
+
+
+/* ========================================
+   ELIMINAR
+======================================== */
+
+function eliminarFigurita(id) {
+
+    const figuritas =
+        obtenerFiguritas();
+
+    const figurita =
+        figuritas.find(
+            item => item.id === id
+        );
+
+
+    if (!figurita) {
+
+        alert(
+            "No se encontró la figurita."
+        );
+
+        return;
+    }
+
+
+    const confirmar =
+        confirm(
+            `¿Seguro que deseas eliminar "${figurita.nombre}"?`
+        );
+
+
+    if (!confirmar) {
+        return;
+    }
+
+
+    const nuevasFiguritas =
+        figuritas.filter(
+            item => item.id !== id
+        );
+
+
+    guardarFiguritas(
+        nuevasFiguritas
+    );
+
+
+    mostrarFiguritas();
+
+}
+
+
+/* ========================================
+   AGREGAR A SELECCIÓN
+======================================== */
+
+function agregarSeleccion(id) {
+
+    const figuritas =
+        obtenerFiguritas();
+
+    const figurita =
+        figuritas.find(
+            item => item.id === id
+        );
+
+
+    if (!figurita) {
+
+        alert(
+            "No se encontró la figurita."
+        );
+
+        return;
     }
 
 
     if (figurita.stock <= 0) {
 
         alert(
-            "Esta figurita no tiene stock."
+            "Esta figurita está agotada."
         );
 
         return;
-
     }
 
 
-    const seleccion =
+    let seleccion =
         obtenerSeleccion();
 
 
     const existente =
         seleccion.find(
-            function(item) {
-
-                return (
-                    item.figuritaId
-                    ===
-                    id
-                );
-
-            }
+            item => item.figuritaId === id
         );
 
 
     if (existente) {
 
         if (
-            existente.cantidad
-            >=
+            existente.cantidad >=
             figurita.stock
         ) {
 
             alert(
-                "No puedes seleccionar más unidades que el stock disponible."
+                "Ya seleccionaste todo el stock disponible de esta figurita."
             );
 
             return;
-
         }
 
 
@@ -599,8 +757,7 @@ function agregarSeleccion(id) {
 
         seleccion.push({
 
-            figuritaId:
-                figurita.id,
+            figuritaId: figurita.id,
 
             cantidad: 1
 
@@ -615,14 +772,50 @@ function agregarSeleccion(id) {
 
 
     alert(
-        `${figurita.nombre} agregada a la selección.`
+        `"${figurita.nombre}" fue agregada a la selección.`
     );
 
 }
 
 
-/* ==============================
-   INICIAR
-============================== */
 
-cargarColeccion();
+/* ========================================
+   ESCAPAR HTML
+======================================== */
+
+function escapeHTML(texto) {
+
+    const div =
+        document.createElement("div");
+
+    div.textContent =
+        texto;
+
+    return div.innerHTML;
+
+}
+
+
+/* ========================================
+   EVENTOS
+======================================== */
+
+btnNuevaFigurita.addEventListener(
+    "click",
+    mostrarFormularioNuevo
+);
+
+btnCrearPrimera.addEventListener(
+    "click",
+    mostrarFormularioNuevo
+);
+
+btnCerrarFormulario.addEventListener(
+    "click",
+    cerrarFormulario
+);
+
+btnCancelar.addEventListener(
+    "click",
+    cerrarFormulario
+);

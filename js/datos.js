@@ -24,14 +24,40 @@ function obtenerColecciones() {
         );
 
 
-    return datos
-        ? JSON.parse(datos)
-        : [];
+    if (!datos) {
+        return [];
+    }
+
+
+    try {
+
+        const colecciones =
+            JSON.parse(datos);
+
+
+        return Array.isArray(colecciones)
+            ? colecciones
+            : [];
+
+
+    } catch (error) {
+
+        console.error(
+            "Error al obtener las colecciones:",
+            error
+        );
+
+
+        return [];
+
+    }
 
 }
 
 
-function guardarColecciones(colecciones) {
+function guardarColecciones(
+    colecciones
+) {
 
     localStorage.setItem(
 
@@ -56,14 +82,40 @@ function obtenerFiguritas() {
         );
 
 
-    return datos
-        ? JSON.parse(datos)
-        : [];
+    if (!datos) {
+        return [];
+    }
+
+
+    try {
+
+        const figuritas =
+            JSON.parse(datos);
+
+
+        return Array.isArray(figuritas)
+            ? figuritas
+            : [];
+
+
+    } catch (error) {
+
+        console.error(
+            "Error al obtener las figuritas:",
+            error
+        );
+
+
+        return [];
+
+    }
 
 }
 
 
-function guardarFiguritas(figuritas) {
+function guardarFiguritas(
+    figuritas
+) {
 
     localStorage.setItem(
 
@@ -88,14 +140,40 @@ function obtenerSeleccion() {
         );
 
 
-    return datos
-        ? JSON.parse(datos)
-        : [];
+    if (!datos) {
+        return [];
+    }
+
+
+    try {
+
+        const seleccion =
+            JSON.parse(datos);
+
+
+        return Array.isArray(seleccion)
+            ? seleccion
+            : [];
+
+
+    } catch (error) {
+
+        console.error(
+            "Error al obtener la selección:",
+            error
+        );
+
+
+        return [];
+
+    }
 
 }
 
 
-function guardarSeleccion(seleccion) {
+function guardarSeleccion(
+    seleccion
+) {
 
     localStorage.setItem(
 

@@ -1,303 +1,506 @@
+/* ========================================
+   PAGE
+======================================== */
+
+.figuritas-page {
+    width: min(1200px, 92%);
+    margin: auto;
+
+    padding: 55px 0 100px;
+}
+
+
+/* ========================================
+   HEADER
+======================================== */
+
 .page-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
 
-    margin-bottom: 30px;
+    gap: 30px;
 
+    margin-bottom: 40px;
 }
 
+.page-header h1 {
+    margin-top: 8px;
 
-.page-header h2 {
+    font-size: 42px;
+    line-height: 1.1;
 
-    font-size: 32px;
-
-    margin: 15px 0 8px;
-
+    letter-spacing: -1px;
 }
-
 
 .page-header p {
+    margin-top: 10px;
 
-    color:
-        var(--text-light);
-
+    color: #777;
 }
-
 
 .back-link {
+    display: inline-block;
 
-    color:
-        var(--primary);
+    margin-bottom: 18px;
 
-    text-decoration: none;
+    color: #666;
 
     font-size: 14px;
-
-    font-weight: 600;
-
+    font-weight: 700;
 }
-
 
 .back-link:hover {
-
-    text-decoration: underline;
-
+    color: #222;
 }
 
 
-/* ==============================
-   SECCIONES
-============================== */
+/* ========================================
+   FORM
+======================================== */
 
-.admin-section {
-
-    background:
-        var(--surface);
-
-    border:
-        1px solid var(--border);
-
-    border-radius:
-        var(--radius);
+.form-container {
+    margin-bottom: 45px;
 
     padding: 30px;
 
-    margin-bottom: 25px;
+    background: #ffffff;
 
+    border: 1px solid #e2e2e2;
+    border-radius: 20px;
+
+    box-shadow:
+            0 12px 35px
+            rgba(0, 0, 0, 0.06);
+}
+
+.form-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+
+    margin-bottom: 30px;
+}
+
+.form-header h2 {
+    margin-top: 8px;
+
+    font-size: 25px;
+}
+
+.btn-close {
+    width: 38px;
+    height: 38px;
+
+    border: 0;
+    border-radius: 10px;
+
+    background: #f1f1f2;
+
+    cursor: pointer;
+
+    font-size: 16px;
+
+    transition: 0.2s ease;
+}
+
+.btn-close:hover {
+    background: #e5e5e6;
 }
 
 
-.section-header {
+/* ========================================
+   FORM GRID
+======================================== */
 
-    margin-bottom: 20px;
-
-}
-
-
-.section-header h3 {
-
-    margin-bottom: 6px;
-
-}
-
-
-.section-header p {
-
-    color:
-        var(--text-light);
-
-    font-size: 14px;
-
-}
-
-
-/* ==============================
-   FORMULARIO
-============================== */
-
-#form-figurita {
-
+.form-grid {
     display: grid;
 
     grid-template-columns:
-        1fr 2fr 1fr 1fr auto;
+        repeat(2, 1fr);
 
-    gap: 15px;
-
-    align-items: end;
-
+    gap: 22px;
 }
-
 
 .form-group {
-
     display: flex;
-
     flex-direction: column;
 
-    gap: 7px;
-
+    gap: 8px;
 }
-
 
 .form-group label {
-
     font-size: 14px;
-
-    font-weight: 600;
-
+    font-weight: 700;
 }
 
+.form-group small {
+    color: #888;
+
+    font-size: 12px;
+}
 
 .form-group input {
-
     width: 100%;
 
-    padding:
-        11px 13px;
+    padding: 13px 15px;
 
-    border:
-        1px solid var(--border);
-
-    border-radius: 8px;
-
-    font-size: 15px;
+    border: 1px solid #dcdcdc;
+    border-radius: 11px;
 
     outline: none;
 
-}
+    font-size: 15px;
 
+    transition: 0.2s ease;
+}
 
 .form-group input:focus {
+    border-color: #222;
 
-    border-color:
-        var(--primary);
-
+    box-shadow:
+            0 0 0 3px
+            rgba(0, 0, 0, 0.06);
 }
 
 
-/* ==============================
-   LISTA
-============================== */
+/* ========================================
+   MONEY INPUT
+======================================== */
 
-.figuritas-list {
-
+.input-money {
     display: flex;
+    align-items: center;
 
-    flex-direction: column;
+    border: 1px solid #dcdcdc;
+
+    border-radius: 11px;
+
+    overflow: hidden;
+}
+
+.input-money span {
+    padding-left: 15px;
+
+    color: #777;
+
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.input-money input {
+    border: 0;
+
+    box-shadow: none;
+
+    border-radius: 0;
+}
+
+.input-money input:focus {
+    box-shadow: none;
+}
+
+
+/* ========================================
+   FORM ACTIONS
+======================================== */
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
 
     gap: 10px;
 
+    margin-top: 30px;
 }
 
 
-.figurita-item {
+/* ========================================
+   SECTION
+======================================== */
 
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 20px;
+}
+
+.section-heading h2 {
+    font-size: 25px;
+}
+
+.section-heading p {
+    color: #888;
+
+    font-size: 14px;
+}
+
+
+/* ========================================
+   FIGURITAS GRID
+======================================== */
+
+.figuritas-grid {
     display: grid;
 
     grid-template-columns:
-        100px 1fr 120px 100px 100px;
+        repeat(3, 1fr);
 
-    gap: 15px;
+    gap: 20px;
+}
 
+
+/* ========================================
+   FIGURITA CARD
+======================================== */
+
+.figurita-card {
+    position: relative;
+
+    background: #ffffff;
+
+    border: 1px solid #e4e4e4;
+    border-radius: 18px;
+
+    padding: 24px;
+
+    transition: 0.2s ease;
+}
+
+.figurita-card:hover {
+    transform: translateY(-4px);
+
+    border-color: #ccc;
+
+    box-shadow:
+            0 15px 35px
+            rgba(0, 0, 0, 0.07);
+}
+
+
+/* ========================================
+   FIGURITA HEADER
+======================================== */
+
+.figurita-top {
+    display: flex;
+    justify-content: space-between;
     align-items: center;
 
-    padding: 16px;
+    margin-bottom: 20px;
+}
 
-    border:
-        1px solid var(--border);
+.figurita-number {
+    display: inline-flex;
+    align-items: center;
 
-    border-radius: 10px;
+    padding: 6px 10px;
 
+    background: #f1f1f3;
+
+    border-radius: 8px;
+
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.stock-badge {
+    padding: 6px 10px;
+
+    border-radius: 8px;
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.stock-ok {
+    background: #eeeeef;
+    color: #444;
+}
+
+.stock-low {
+    background: #fff4d6;
+    color: #8a5a00;
+}
+
+.stock-empty {
+    background: #ffe8e6;
+    color: #b42318;
 }
 
 
-.figurita-numero {
+/* ========================================
+   FIGURITA INFO
+======================================== */
 
+.figurita-card h3 {
+    font-size: 21px;
+
+    margin-bottom: 18px;
+}
+
+.figurita-details {
+    display: grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap: 12px;
+
+    margin-bottom: 22px;
+}
+
+.detail {
+    padding: 12px;
+
+    background: #f8f8f9;
+
+    border-radius: 11px;
+}
+
+.detail-label {
+    display: block;
+
+    color: #888;
+
+    font-size: 11px;
     font-weight: 700;
 
+    text-transform: uppercase;
+}
+
+.detail-value {
+    display: block;
+
+    margin-top: 3px;
+
+    font-size: 16px;
+    font-weight: 800;
 }
 
 
-.figurita-nombre {
-
-    font-weight: 600;
-
-}
-
-
-.figurita-precio {
-
-    font-weight: 600;
-
-}
-
-
-.figurita-stock {
-
-    color:
-        var(--text-light);
-
-}
-
+/* ========================================
+   ACTIONS
+======================================== */
 
 .figurita-actions {
-
     display: flex;
 
-    justify-content:
-        flex-end;
-
     gap: 8px;
+}
 
+.figurita-actions .btn {
+    flex: 1;
+
+    padding: 10px 8px;
+
+    font-size: 13px;
+}
+
+.btn-danger {
+    background: #fff;
+
+    color: #b42318;
+
+    border: 1px solid #f0c4c0;
+}
+
+.btn-danger:hover {
+    background: #fff1f0;
+}
+
+.btn-edit {
+    background: #f1f1f3;
+
+    color: #222;
+}
+
+.btn-edit:hover {
+    background: #e6e6e8;
 }
 
 
-/* ==============================
+/* ========================================
+   EMPTY STATE
+======================================== */
+
+.empty-state {
+    padding: 70px 20px;
+
+    text-align: center;
+
+    background: #ffffff;
+
+    border: 1px dashed #d5d5d5;
+
+    border-radius: 20px;
+}
+
+.empty-icon {
+    font-size: 45px;
+
+    margin-bottom: 15px;
+}
+
+.empty-state h3 {
+    font-size: 22px;
+
+    margin-bottom: 8px;
+}
+
+.empty-state p {
+    max-width: 500px;
+
+    margin: 0 auto 25px;
+
+    color: #777;
+}
+
+
+/* ========================================
    RESPONSIVE
-============================== */
+======================================== */
 
-@media (max-width: 1000px) {
+@media (max-width: 950px) {
 
-    #form-figurita {
-
+    .figuritas-grid {
         grid-template-columns:
-            1fr 1fr;
-
+            repeat(2, 1fr);
     }
-
-
-    #form-figurita button {
-
-        grid-column:
-            1 / -1;
-
-    }
-
-
-    .figurita-item {
-
-        grid-template-columns:
-            80px 1fr 100px;
-
-    }
-
 }
 
 
-@media (max-width: 650px) {
+@media (max-width: 700px) {
 
-    #form-figurita {
-
-        grid-template-columns:
-            1fr;
-
-    }
-
-
-    #form-figurita button {
-
-        grid-column: auto;
-
-    }
-
-
-    .figurita-item {
-
-        display: flex;
+    .page-header {
+        align-items: stretch;
 
         flex-direction: column;
-
-        align-items: flex-start;
-
     }
 
-
-    .figurita-actions {
-
+    .page-header .btn {
         width: 100%;
-
-        justify-content:
-            flex-start;
-
     }
 
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .figuritas-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-container {
+        padding: 22px;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .form-actions .btn {
+        width: 100%;
+    }
 }

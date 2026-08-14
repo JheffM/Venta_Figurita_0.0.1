@@ -1,153 +1,370 @@
+/* ========================================
+   PAGE
+======================================== */
+
+.colecciones-page {
+    width: min(1200px, 92%);
+    margin: auto;
+
+    padding: 60px 0 100px;
+}
+
+
+/* ========================================
+   HEADER
+======================================== */
+
 .page-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
 
-    margin-bottom: 30px;
+    gap: 30px;
 
+    margin-bottom: 45px;
 }
 
+.page-badge {
+    display: inline-block;
 
-.page-header h2 {
+    padding: 6px 11px;
 
-    font-size: 32px;
+    background: #eeeeef;
+    border-radius: 999px;
 
-    margin-bottom: 8px;
+    color: #666;
 
+    font-size: 12px;
+    font-weight: 700;
+
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
 }
 
+.page-header h1 {
+    margin-top: 10px;
+
+    font-size: 42px;
+    line-height: 1.1;
+
+    letter-spacing: -1px;
+}
 
 .page-header p {
+    margin-top: 10px;
 
-    color: var(--text-light);
-
+    color: #777;
 }
 
 
-/* ==============================
-   GRID
-============================== */
+/* ========================================
+   FORM
+======================================== */
+
+.form-container {
+    margin-bottom: 45px;
+
+    padding: 30px;
+
+    background: #ffffff;
+
+    border: 1px solid #e2e2e2;
+    border-radius: 20px;
+
+    box-shadow:
+            0 12px 35px
+            rgba(0, 0, 0, 0.06);
+}
+
+.form-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+
+    margin-bottom: 30px;
+}
+
+.form-header h2 {
+    margin-top: 8px;
+
+    font-size: 25px;
+}
+
+.btn-close {
+    width: 38px;
+    height: 38px;
+
+    border: 0;
+    border-radius: 10px;
+
+    background: #f1f1f2;
+
+    cursor: pointer;
+
+    font-size: 16px;
+
+    transition: 0.2s ease;
+}
+
+.btn-close:hover {
+    background: #e5e5e6;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.form-group input {
+    width: 100%;
+
+    padding: 13px 15px;
+
+    border: 1px solid #dcdcdc;
+    border-radius: 11px;
+
+    outline: none;
+
+    font-size: 15px;
+
+    transition: 0.2s ease;
+}
+
+.form-group input:focus {
+    border-color: #222;
+
+    box-shadow:
+            0 0 0 3px
+            rgba(0, 0, 0, 0.06);
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+
+    gap: 10px;
+
+    margin-top: 25px;
+}
+
+
+/* ========================================
+   SECTION
+======================================== */
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 20px;
+}
+
+.section-heading h2 {
+    font-size: 25px;
+}
+
+.section-heading p {
+    color: #888;
+    font-size: 14px;
+}
+
+
+/* ========================================
+   COLLECTION GRID
+======================================== */
 
 .colecciones-grid {
-
     display: grid;
 
     grid-template-columns:
         repeat(3, 1fr);
 
     gap: 20px;
-
 }
 
 
-/* ==============================
-   CARD
-============================== */
+/* ========================================
+   COLLECTION CARD
+======================================== */
 
 .coleccion-card {
+    background: #ffffff;
 
-    background: var(--surface);
-
-    border:
-        1px solid var(--border);
-
-    border-radius:
-        var(--radius);
+    border: 1px solid #e4e4e4;
+    border-radius: 18px;
 
     padding: 25px;
 
-    transition:
-        transform 0.2s ease,
-        box-shadow 0.2s ease;
-
+    transition: 0.2s ease;
 }
-
 
 .coleccion-card:hover {
+    transform: translateY(-4px);
 
-    transform:
-        translateY(-3px);
+    border-color: #ccc;
 
     box-shadow:
-        0 8px 20px
-        rgba(0, 0, 0, 0.08);
-
+            0 15px 35px
+            rgba(0, 0, 0, 0.07);
 }
-
 
 .coleccion-icon {
+    width: 58px;
+    height: 58px;
 
-    font-size: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
-    margin-bottom: 15px;
+    background: #f1f1f3;
 
-}
+    border-radius: 15px;
 
-
-.coleccion-card h3 {
-
-    margin-bottom: 10px;
-
-}
-
-
-.coleccion-card p {
-
-    color: var(--text-light);
-
-    line-height: 1.5;
+    font-size: 27px;
 
     margin-bottom: 20px;
+}
 
+.coleccion-card h3 {
+    font-size: 21px;
+
+    margin-bottom: 8px;
+}
+
+.coleccion-info {
+    color: #777;
+
+    font-size: 14px;
+
+    margin-bottom: 22px;
+}
+
+.coleccion-actions {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 8px;
+}
+
+.coleccion-actions .btn {
+    flex: 1;
+
+    min-width: 90px;
+
+    padding: 10px 12px;
+
+    font-size: 13px;
 }
 
 
-.btn-coleccion {
+/* ========================================
+   SMALL BUTTONS
+======================================== */
 
-    display: inline-block;
+.btn-danger {
+    background: #fff;
 
-    background: var(--primary);
+    color: #b42318;
 
-    color: white;
+    border: 1px solid #f0c4c0;
+}
 
-    text-decoration: none;
+.btn-danger:hover {
+    background: #fff1f0;
+}
 
-    padding: 10px 18px;
+.btn-edit {
+    background: #f1f1f3;
 
-    border-radius: 8px;
+    color: #222;
+}
 
-    font-weight: 600;
-
+.btn-edit:hover {
+    background: #e6e6e8;
 }
 
 
-.btn-coleccion:hover {
+/* ========================================
+   EMPTY STATE
+======================================== */
 
-    background:
-        var(--primary-dark);
+.empty-state {
+    padding: 70px 20px;
 
+    text-align: center;
+
+    background: #ffffff;
+
+    border: 1px dashed #d5d5d5;
+    border-radius: 20px;
+}
+
+.empty-icon {
+    font-size: 45px;
+
+    margin-bottom: 15px;
+}
+
+.empty-state h3 {
+    font-size: 22px;
+
+    margin-bottom: 8px;
+}
+
+.empty-state p {
+    max-width: 500px;
+
+    margin: 0 auto 25px;
+
+    color: #777;
 }
 
 
-/* ==============================
+/* ========================================
    RESPONSIVE
-============================== */
+======================================== */
 
 @media (max-width: 900px) {
 
     .colecciones-grid {
-
-        grid-template-columns:
-            repeat(2, 1fr);
-
+        grid-template-columns: repeat(2, 1fr);
     }
-
 }
 
 
-@media (max-width: 600px) {
+@media (max-width: 650px) {
 
-    .colecciones-grid {
+    .page-header {
+        align-items: stretch;
 
-        grid-template-columns: 1fr;
-
+        flex-direction: column;
     }
 
+    .page-header .btn {
+        width: 100%;
+    }
+
+    .colecciones-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-container {
+        padding: 22px;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .form-actions .btn {
+        width: 100%;
+    }
 }

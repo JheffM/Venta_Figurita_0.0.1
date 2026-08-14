@@ -1,79 +1,211 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
+    <title>Colecciones | Venta Figuritas</title>
 
-    <title>Colecciones | Figuritas</title>
-
-    <link
-        rel="stylesheet"
-        href="../css/global.css"
-    >
-
-    <link
-        rel="stylesheet"
-        href="colecciones.css"
-    >
-
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="colecciones.css">
 </head>
 
 <body>
 
-<header class="header">
+<header class="navbar">
+    <div class="navbar-container">
 
-    <div class="header-container">
+        <a href="../index.html" class="logo">
+            🎴 Figuritas
+        </a>
 
-        <h1>🎴 Figuritas</h1>
-
-        <nav class="nav">
+        <nav class="nav-menu">
 
             <a href="../index.html">
                 Inicio
             </a>
 
-            <a href="colecciones.html">
+            <a href="colecciones.html" class="active">
                 Colecciones
             </a>
 
-            <a href="../seleccion/seleccion.html">
+            <a href="../seleccion/seleccion.html" class="nav-cart">
                 🛒 Selección
-            </a>
-
-            <a href="../admin/admin.html">
-                ⚙️ Administración
             </a>
 
         </nav>
 
     </div>
-
 </header>
 
 
-<main class="main">
+<main class="colecciones-page">
+
+    <!-- ENCABEZADO -->
 
     <section class="page-header">
 
-        <h2>Colecciones</h2>
+        <div>
+            <span class="page-badge">
+                Gestión
+            </span>
 
-        <p>
-            Selecciona una colección para ver sus figuritas.
-        </p>
+            <h1>
+                Mis colecciones
+            </h1>
+
+            <p>
+                Administra las colecciones de figuritas
+                que tienes disponibles.
+            </p>
+        </div>
+
+        <button
+                type="button"
+                class="btn btn-primary"
+                id="btnNuevaColeccion">
+
+            + Nueva colección
+
+        </button>
 
     </section>
 
 
+    <!-- FORMULARIO -->
+
     <section
-        id="colecciones-container"
-        class="colecciones-grid"
-    >
+            class="form-container"
+            id="formContainer"
+            hidden>
+
+        <div class="form-header">
+
+            <div>
+                <span class="page-badge">
+                    Colección
+                </span>
+
+                <h2 id="formTitulo">
+                    Nueva colección
+                </h2>
+            </div>
+
+            <button
+                    type="button"
+                    class="btn-close"
+                    id="btnCerrarFormulario">
+
+                ✕
+
+            </button>
+
+        </div>
+
+
+        <form id="coleccionForm">
+
+            <input
+                    type="hidden"
+                    id="coleccionId">
+
+
+            <div class="form-group">
+
+                <label for="nombreColeccion">
+                    Nombre de la colección
+                </label>
+
+                <input
+                        type="text"
+                        id="nombreColeccion"
+                        placeholder="Ej. Thundercats"
+                        maxlength="100"
+                        required>
+
+            </div>
+
+
+            <div class="form-actions">
+
+                <button
+                        type="button"
+                        class="btn btn-secondary"
+                        id="btnCancelar">
+
+                    Cancelar
+
+                </button>
+
+                <button
+                        type="submit"
+                        class="btn btn-primary">
+
+                    Guardar colección
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </section>
+
+
+    <!-- LISTADO -->
+
+    <section class="colecciones-section">
+
+        <div class="section-heading">
+
+            <div>
+                <h2>
+                    Colecciones
+                </h2>
+
+                <p id="contadorColecciones">
+                    0 colecciones
+                </p>
+            </div>
+
+        </div>
+
+
+        <div
+                id="listaColecciones"
+                class="colecciones-grid">
+
+        </div>
+
+
+        <div
+                id="sinColecciones"
+                class="empty-state"
+                hidden>
+
+            <div class="empty-icon">
+                📚
+            </div>
+
+            <h3>
+                Todavía no tienes colecciones
+            </h3>
+
+            <p>
+                Crea tu primera colección para comenzar
+                a registrar tus figuritas.
+            </p>
+
+            <button
+                    type="button"
+                    class="btn btn-primary"
+                    id="btnCrearPrimera">
+
+                + Crear colección
+
+            </button>
+
+        </div>
 
     </section>
 
@@ -83,16 +215,18 @@
 <footer class="footer">
 
     <p>
-        Sistema de atención de figuritas
+        © 2026 Venta Figuritas
     </p>
+
+    <span>
+        Sistema personal de gestión de figuritas
+    </span>
 
 </footer>
 
 
 <script src="../js/datos.js"></script>
-
 <script src="colecciones.js"></script>
 
 </body>
-
 </html>
