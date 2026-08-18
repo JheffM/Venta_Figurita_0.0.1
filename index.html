@@ -1,211 +1,427 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Venta Figuritas</title>
+    <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1.0"
+    >
 
-    <link rel="stylesheet" href="css/global.css">
+    <title>FiguRoom</title>
+
+
+    <!-- CSS GLOBAL -->
+
+    <link
+            rel="stylesheet"
+            href="css/global.css"
+    >
+
+
+    <!-- CSS DE INICIO -->
+
+    <link
+            rel="stylesheet"
+            href="css/index.css"
+    >
+
 </head>
+
 
 <body>
 
+
+<!-- ========================================
+     NAVBAR
+======================================== -->
+
 <header class="navbar">
+
     <div class="navbar-container">
 
-        <a href="index.html" class="logo">
-            🎴 Figuritas
+
+        <a
+                href="index.html"
+                class="logo logo-image"
+        >
+
+            <img
+                    src="resources/images/logo_figuroom.png"
+                    alt="FiguRoom"
+            >
+
         </a>
 
+
         <nav class="nav-menu">
-            <a href="index.html" class="active">
+
+
+            <a
+                    href="index.html"
+                    class="active"
+            >
                 Inicio
             </a>
 
-            <a href="colecciones/colecciones.html">
+
+            <a
+                    href="colecciones/colecciones.html"
+            >
                 Colecciones
             </a>
 
-            <a href="seleccion/seleccion.html" class="nav-cart">
+
+            <a
+                    href="seleccion/seleccion.html"
+                    class="nav-cart"
+            >
                 🛒 Selección
             </a>
+
+
         </nav>
 
     </div>
+
 </header>
 
 
+
+<!-- ========================================
+     CONTENIDO
+======================================== -->
+
 <main>
 
-    <!-- HERO -->
-    <section class="hero">
 
-        <div class="hero-content">
+    <!-- ========================================
+         CARRUSEL
+    ======================================== -->
 
-            <span class="hero-badge">
-                Sistema de venta de figuritas
-            </span>
+    <section class="home-carousel">
 
-            <h1>
-                Organiza tus figuritas
-                <span>de forma sencilla</span>
-            </h1>
 
-            <p>
-                Administra tus colecciones, controla tus figuritas
-                y arma pedidos rápidamente desde un solo lugar.
-            </p>
+        <div class="carousel">
 
-            <div class="hero-buttons">
 
-                <a href="colecciones/colecciones.html"
-                   class="btn btn-primary">
-                    📚 Ver colecciones
-                </a>
+            <!-- IMAGEN 1 -->
 
-                <a href="seleccion/seleccion.html"
-                   class="btn btn-secondary">
-                    🛒 Ver selección
-                </a>
+            <div
+                    class="carousel-slide active"
+            >
 
-            </div>
+                <img
+                        src="resources/portadas_album/portada_nuevo_thundercats_dkv.png"
+                        alt="Colección destacada"
+                >
 
-        </div>
+                <div class="carousel-overlay">
 
-        <div class="hero-visual">
+                    <span>
+                        COLECCIÓN DESTACADA
+                    </span>
 
-            <div class="hero-card">
+                    <h1>
+                        Thundercats - DKV
+                    </h1>
 
-                <div class="hero-card-icon">
-                    🎴
+                    <p>
+                        Descubre las nuevas figuritas
+                        disponibles.
+                    </p>
+
+                    <a
+                            href="colecciones/colecciones.html"
+                            class="btn btn-primary"
+                    >
+                        Ver colección
+                    </a>
+
                 </div>
 
-                <h3>
-                    Tus figuritas
-                </h3>
+            </div>
 
-                <p>
-                    Colecciones, precios y stock
-                    organizados en un solo lugar.
-                </p>
+
+
+            <!-- IMAGEN 2 -->
+
+            <div class="carousel-slide">
+
+                <img
+                        src="resources/images/colecciones/coleccion2.jpg"
+                        alt="Colección destacada"
+                >
+
+                <div class="carousel-overlay">
+
+                    <span>
+                        NUEVA COLECCIÓN
+                    </span>
+
+                    <h1>
+                        Nuevas figuritas
+                    </h1>
+
+                    <p>
+                        Revisa las figuritas disponibles.
+                    </p>
+
+                    <a
+                            href="colecciones/colecciones.html"
+                            class="btn btn-primary"
+                    >
+                        Ver colecciones
+                    </a>
+
+                </div>
 
             </div>
+
+
+
+            <!-- IMAGEN 3 -->
+
+            <div class="carousel-slide">
+
+                <img
+                        src="resources/images/colecciones/coleccion3.jpg"
+                        alt="Colección destacada"
+                >
+
+                <div class="carousel-overlay">
+
+                    <span>
+                        DESTACADA
+                    </span>
+
+                    <h1>
+                        Colecciona tus favoritas
+                    </h1>
+
+                    <p>
+                        Encuentra tus figuritas favoritas.
+                    </p>
+
+                    <a
+                            href="colecciones/colecciones.html"
+                            class="btn btn-primary"
+                    >
+                        Ver colecciones
+                    </a>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- BOTÓN ANTERIOR -->
+
+            <button
+                    type="button"
+                    class="carousel-button carousel-prev"
+                    aria-label="Imagen anterior"
+            >
+                ‹
+            </button>
+
+
+
+            <!-- BOTÓN SIGUIENTE -->
+
+            <button
+                    type="button"
+                    class="carousel-button carousel-next"
+                    aria-label="Imagen siguiente"
+            >
+                ›
+            </button>
+
+
+
+            <!-- INDICADORES -->
+
+            <div class="carousel-dots">
+
+                <button
+                        type="button"
+                        class="carousel-dot active"
+                        aria-label="Imagen 1"
+                ></button>
+
+                <button
+                        type="button"
+                        class="carousel-dot"
+                        aria-label="Imagen 2"
+                ></button>
+
+                <button
+                        type="button"
+                        class="carousel-dot"
+                        aria-label="Imagen 3"
+                ></button>
+
+            </div>
+
 
         </div>
 
     </section>
 
 
-    <!-- FUNCIONES -->
-    <section class="features">
 
-        <div class="section-title">
+    <!-- ========================================
+         COLECCIONES DESTACADAS
+    ======================================== -->
+
+    <section class="featured-section">
+
+
+        <div class="section-heading">
 
             <span>
-                Todo en un solo lugar
+                COLECCIONES
             </span>
 
             <h2>
-                ¿Qué puedes hacer?
+                Colecciones destacadas
             </h2>
 
             <p>
-                Gestiona tus figuritas y pedidos de manera rápida.
+                Explora las colecciones disponibles
+                y encuentra tus figuritas favoritas.
             </p>
 
         </div>
 
 
-        <div class="features-grid">
 
-            <a href="colecciones/colecciones.html"
-               class="feature-card">
+        <div
+                id="featuredCollections"
+                class="featured-grid"
+        >
 
-                <div class="feature-icon">
-                    📚
-                </div>
+            <!--
+                Las colecciones se cargarán
+                automáticamente desde localStorage.
+            -->
 
-                <h3>
-                    Colecciones
-                </h3>
-
-                <p>
-                    Crea y administra tus colecciones
-                    de figuritas.
-                </p>
-
-                <span class="feature-link">
-                    Ver colecciones →
-                </span>
-
-            </a>
+        </div>
 
 
-            <a href="colecciones/colecciones.html"
-               class="feature-card">
 
-                <div class="feature-icon">
-                    🎴
-                </div>
+        <div class="section-action">
 
-                <h3>
-                    Figuritas
-                </h3>
-
-                <p>
-                    Controla número, nombre,
-                    precio y stock.
-                </p>
-
-                <span class="feature-link">
-                    Administrar figuritas →
-                </span>
-
-            </a>
-
-
-            <a href="seleccion/seleccion.html"
-               class="feature-card">
-
-                <div class="feature-icon">
-                    🛒
-                </div>
-
-                <h3>
-                    Selección
-                </h3>
-
-                <p>
-                    Selecciona figuritas y calcula
-                    automáticamente el total.
-                </p>
-
-                <span class="feature-link">
-                    Ver selección →
-                </span>
-
+            <a
+                    href="colecciones/colecciones.html"
+                    class="btn btn-secondary"
+            >
+                Ver todas las colecciones →
             </a>
 
         </div>
 
+
     </section>
+
+
+
+    <!-- ========================================
+         INFORMACIÓN
+    ======================================== -->
+
+    <section class="about-section">
+
+
+        <div class="about-content">
+
+
+            <span>
+                FIGUROOM
+            </span>
+
+
+            <h2>
+                Todo lo que buscas,
+                en un solo lugar.
+            </h2>
+
+
+            <p>
+                FiguRoom es un espacio pensado para
+                organizar colecciones de figuritas,
+                consultar disponibilidad y preparar
+                pedidos de forma rápida y sencilla.
+            </p>
+
+
+        </div>
+
+
+        <div class="about-card">
+
+
+            <div class="about-icon">
+                🎴
+            </div>
+
+
+            <h3>
+                Figuritas organizadas
+            </h3>
+
+
+            <p>
+                Colecciones, precios y stock
+                disponibles de forma clara.
+            </p>
+
+
+        </div>
+
+
+    </section>
+
 
 </main>
 
 
+
+<!-- ========================================
+     FOOTER
+======================================== -->
+
 <footer class="footer">
 
     <p>
-        © 2026 Venta Figuritas
+        © 2026 FiguRoom
     </p>
 
     <span>
-        Sistema personal de gestión de figuritas
+        Sistema de gestión de figuritas
     </span>
 
 </footer>
 
 
+
+<!-- ========================================
+     JAVASCRIPT
+======================================== -->
+
+<script
+        src="js/datos.js"
+></script>
+
+
+<script
+        src="js/index.js"
+></script>
+
+
 </body>
+
 </html>
