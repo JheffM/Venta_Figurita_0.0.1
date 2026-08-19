@@ -3,230 +3,115 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Colecciones | Venta Figuritas</title>
-
+    <title>Colecciones | FiguRoom</title>
     <link rel="stylesheet" href="../css/global.css">
     <link rel="stylesheet" href="colecciones.css">
 </head>
-
 <body>
-
 <header class="navbar">
     <div class="navbar-container">
-
         <a href="../index.html" class="logo">
-            🎴 Figuritas
+            <img src="../resources/images/logo_figuroom.png" alt="FiguRoom">
         </a>
-
         <nav class="nav-menu">
-
-            <a href="../index.html">
-                Inicio
-            </a>
-
-            <a href="colecciones.html" class="active">
-                Colecciones
-            </a>
-
-            <a href="../seleccion/seleccion.html" class="nav-cart">
-                🛒 Selección
-            </a>
-
+            <a href="../index.html">Inicio</a>
+            <a href="colecciones.html" class="active">Colecciones</a>
+            <a href="../seleccion/seleccion.html" class="nav-cart">🛒 Selección</a>
         </nav>
-
     </div>
 </header>
 
-
 <main class="colecciones-page">
-
-    <!-- ENCABEZADO -->
-
     <section class="page-header">
-
         <div>
-            <span class="page-badge">
-                Gestión
-            </span>
-
-            <h1>
-                Mis colecciones
-            </h1>
-
-            <p>
-                Administra las colecciones de figuritas
-                que tienes disponibles.
-            </p>
+            <span class="page-badge">FiguRoom</span>
+            <h1>Mis colecciones</h1>
+            <p>Explora y administra tus colecciones de figuritas.</p>
         </div>
-
-        <button
-                type="button"
-                class="btn btn-primary"
-                id="btnNuevaColeccion">
-
-            + Nueva colección
-
-        </button>
-
+        <button type="button" class="btn btn-primary" id="btnNuevaColeccion">+ Nueva colección</button>
     </section>
 
-
-    <!-- FORMULARIO -->
-
-    <section
-            class="form-container"
-            id="formContainer"
-            hidden>
-
+    <section class="form-container" id="formContainer" hidden>
         <div class="form-header">
-
             <div>
-                <span class="page-badge">
-                    Colección
-                </span>
-
-                <h2 id="formTitulo">
-                    Nueva colección
-                </h2>
+                <span class="page-badge">Colección</span>
+                <h2 id="formTitulo">Nueva colección</h2>
             </div>
-
-            <button
-                    type="button"
-                    class="btn-close"
-                    id="btnCerrarFormulario">
-
-                ✕
-
-            </button>
-
+            <button type="button" class="btn-close" id="btnCerrarFormulario">✕</button>
         </div>
-
 
         <form id="coleccionForm">
+            <input type="hidden" id="coleccionId">
 
-            <input
-                    type="hidden"
-                    id="coleccionId">
+            <div class="form-grid">
+                <div class="form-group form-group-full">
+                    <label for="imagenColeccion">Imagen de la colección</label>
+                    <input type="text" id="imagenColeccion" placeholder="Ej. ../resources/images/colecciones/thundercats.jpg" maxlength="300" required>
+                    <small>Indica la ruta de la imagen que utilizará la colección.</small>
+                </div>
 
+                <div class="form-group form-group-full">
+                    <label for="nombreColeccion">Nombre de la colección</label>
+                    <input type="text" id="nombreColeccion" placeholder="Ej. Thundercats" maxlength="100" required>
+                </div>
 
-            <div class="form-group">
+                <div class="form-group">
+                    <label for="numeroFiguritas">N.º de figuritas</label>
+                    <input type="number" id="numeroFiguritas" placeholder="Ej. 120" min="0" required>
+                </div>
 
-                <label for="nombreColeccion">
-                    Nombre de la colección
-                </label>
+                <div class="form-group">
+                    <label for="anioColeccion">Año</label>
+                    <input type="number" id="anioColeccion" placeholder="Ej. 2026" min="1900" max="2100" required>
+                </div>
 
-                <input
-                        type="text"
-                        id="nombreColeccion"
-                        placeholder="Ej. Thundercats"
-                        maxlength="100"
-                        required>
+                <div class="form-group">
+                    <label for="licenciadoColeccion">¿Licenciado?</label>
+                    <select id="licenciadoColeccion" required>
+                        <option value="true">Sí</option>
+                        <option value="false">No</option>
+                    </select>
+                </div>
 
+                <div class="form-group">
+                    <label for="editorialColeccion">Editorial</label>
+                    <input type="text" id="editorialColeccion" placeholder="Ej. Panini" maxlength="100" required>
+                </div>
             </div>
-
 
             <div class="form-actions">
-
-                <button
-                        type="button"
-                        class="btn btn-secondary"
-                        id="btnCancelar">
-
-                    Cancelar
-
-                </button>
-
-                <button
-                        type="submit"
-                        class="btn btn-primary">
-
-                    Guardar colección
-
-                </button>
-
+                <button type="button" class="btn btn-secondary" id="btnCancelar">Cancelar</button>
+                <button type="submit" class="btn btn-primary">Guardar colección</button>
             </div>
-
         </form>
-
     </section>
-
-
-    <!-- LISTADO -->
 
     <section class="colecciones-section">
-
         <div class="section-heading">
-
             <div>
-                <h2>
-                    Colecciones
-                </h2>
-
-                <p id="contadorColecciones">
-                    0 colecciones
-                </p>
+                <span>Biblioteca</span>
+                <h2>Colecciones</h2>
+                <p id="contadorColecciones">0 colecciones</p>
             </div>
-
         </div>
 
+        <div id="listaColecciones" class="colecciones-grid"></div>
 
-        <div
-                id="listaColecciones"
-                class="colecciones-grid">
-
+        <div id="sinColecciones" class="empty-state" hidden>
+            <div class="empty-icon">📚</div>
+            <h3>Todavía no tienes colecciones</h3>
+            <p>Crea tu primera colección para comenzar a registrar tus figuritas.</p>
+            <button type="button" class="btn btn-primary" id="btnCrearPrimera">+ Crear colección</button>
         </div>
-
-
-        <div
-                id="sinColecciones"
-                class="empty-state"
-                hidden>
-
-            <div class="empty-icon">
-                📚
-            </div>
-
-            <h3>
-                Todavía no tienes colecciones
-            </h3>
-
-            <p>
-                Crea tu primera colección para comenzar
-                a registrar tus figuritas.
-            </p>
-
-            <button
-                    type="button"
-                    class="btn btn-primary"
-                    id="btnCrearPrimera">
-
-                + Crear colección
-
-            </button>
-
-        </div>
-
     </section>
-
 </main>
 
-
 <footer class="footer">
-
-    <p>
-        © 2026 Venta Figuritas
-    </p>
-
-    <span>
-        Sistema personal de gestión de figuritas
-    </span>
-
+    <p>© 2026 FiguRoom</p>
+    <span>Sistema personal de gestión de figuritas</span>
 </footer>
-
 
 <script src="../js/datos.js"></script>
 <script src="colecciones.js"></script>
-
 </body>
 </html>
